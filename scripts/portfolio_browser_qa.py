@@ -12,13 +12,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=("index.html","network-lab.html","airline-operations.html","disruption-recovery.html")
+PAGES=("index.html","network-lab.html","airline-operations.html","disruption-recovery.html","case-study.html","delta-reliability-dashboard.html")
 VIEWPORTS={"desktop":(1365,900),"mobile":(390,844),"small-mobile":(320,740)}
 KEY_ELEMENTS={
   "index.html":(".hero-title",".nav-inner",".project-featured",".aviation-portfolio-grid",".portfolio-secondary"),
   "network-lab.html":(".case-hero h1",".nav-inner",".case-snapshot",".case-article"),
   "airline-operations.html":(".case-hero h1",".nav-inner",".case-snapshot",".case-article",".ops-figure"),
   "disruption-recovery.html":(".case-hero h1",".nav-inner",".case-snapshot",".case-article",".ops-figure"),
+  "case-study.html":(".case-hero h1",".nav-inner",".case-snapshot",".case-article"),
+  "delta-reliability-dashboard.html":(".herobody h1",".toolbar",".kpis",".panel",".tablewrap"),
 }
 
 def run(output:Path):
@@ -114,6 +116,27 @@ def run(output:Path):
                                 })""")
                                 if bounds["outer"]<=0 or bounds["inner"]<bounds["outer"] or bounds["region"]!="region" or bounds["focus"]!="0":
                                     issues.append(f"{tag}: sensitivity table keyboard/scroll region invalid: {bounds}")
+                    if filename=="delta-reliability-dashboard.html":
+                        expected={
+                            "both":["170,372","166,270","77.61%","2.03%"],
+                            "2025-01":["76,306","74,025","80.68%","2.80%"],
+                            "2025-07":["94,066","92,245","75.16%","1.40%"],
+                        }
+                        for period,values in expected.items():
+                            page.locator("#month").select_option(period)
+                            observed=page.locator("#kpis .kpi .value").all_text_contents()
+                            if observed!=values:
+                                issues.append(f"{tag}: dashboard {period} KPIs {observed!r}, expected {values!r}")
+                        page.locator("#month").select_option("both")
+                        if page.locator("#counts-body tr").count()==0:
+                            issues.append(f"{tag}: no dashboard evidence rows")
+                        table=page.locator(".tablewrap").first
+                        if table.get_attribute("role")!="region" or table.get_attribute("tabindex")!="0":
+                            issues.append(f"{tag}: dashboard table is not keyboard scrollable")
+                        if width<=390:
+                            scroll=table.evaluate("el=>({outer:el.clientWidth,inner:el.scrollWidth})")
+                            if scroll["outer"]<=0 or scroll["inner"]<scroll["outer"]:
+                                issues.append(f"{tag}: dashboard table has invalid scroll bounds: {scroll}")
                     if pageerrors:
                         issues.append(f"{tag}: uncaught JS errors: "+str(pageerrors[:3]))
                     # A full-page screenshot does NOT implicitly scroll the
