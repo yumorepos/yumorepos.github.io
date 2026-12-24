@@ -18,20 +18,23 @@ class HeadingLinks(HTMLParser):
 
 class AviationHomepage(unittest.TestCase):
     def test_hero_explains_actual_aviation_analytics_focus_without_javascript(self):
-        hero=HOME.split('<!-- Hero -->',1)[1].split('<!-- About -->',1)[0]
-        self.assertIn("I analyze airline",hero)
-        self.assertIn("operations with evidence.",hero)
+        hero=HOME.split('<!-- Hero -->',1)[1].split('<!-- Projects -->',1)[0]
+        self.assertRegex(hero, r"Aviation operations.*&amp; analytics")
+        self.assertIn("I work in corporate travel",hero)
+        self.assertIn("independent aviation analytics projects",hero)
         self.assertIn("Python, SQL",hero)
-        self.assertNotIn('class="gradient-text typewriter"',hero)
+        self.assertNotIn("hero-particles",hero)
+        self.assertNotIn("typewriter",hero)
 
     def test_all_three_case_studies_have_genuine_findings_and_limits(self):
         a=HOME.split('<!-- Projects -->',1)[1].split('<!-- Skills -->',1)[0]
         for term in ("200","463","no detectable incremental ranking improvement",
                      "80.68%","75.16%","two distinct samples",
-                     "12 better / 18 tied","no real airline savings"):
-            self.assertIn(term,a)
-        for i in ("01","02","03"):
-            self.assertIn("CASE STUDY "+i+" / 03",a)
+                     "12 better","18 tied","30 fictional scenarios","no real airline savings"):
+            self.assertIn(term.lower(),a.lower())
+        for label in ("Network planning","Operational reliability","Operations research"):
+            self.assertIn(label,a)
+        self.assertIn('href="delta-reliability-dashboard.html"',a)
 
     def test_aviation_project_cards_are_separate_from_other_engineering(self):
         area=HOME.split('<!-- Aviation case studies continue in a dedicated two-column group -->',1)[1]
@@ -45,7 +48,8 @@ class AviationHomepage(unittest.TestCase):
 
     def test_homepage_html_div_nesting_is_balanced(self):
         # Prevent a successful text-only CI run with broken section wrappers.
-        self.assertEqual(HOME.count("<div "),HOME.count("</div>"))
+        import re
+        self.assertEqual(len(re.findall(r"<div(?:\s[^>]*)?>",HOME)),HOME.count("</div>"))
 
     def test_source_and_internal_navigation(self):
         parser=HeadingLinks()

@@ -2,9 +2,9 @@
 
 [**View live portfolio**](https://yumorepos.github.io/) · [**Network Lab case study**](https://yumorepos.github.io/network-lab.html) · [**Interactive airline research dashboard**](https://network-lab-tweqoqjxhfrhj7imgmuftl.streamlit.app/)
 
-This repository hosts a public, recruiter-facing technical portfolio focused on **airline operations analytics, network planning, geospatial data, data engineering and decision support**.
+I work in corporate travel and use Python, SQL and public aviation data to study airline operations. This repository contains my independent projects.
 
-## Three flagship aviation case studies
+## Aviation projects
 
 | Case study | What it demonstrates | Evidence boundary |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ This repository hosts a public, recruiter-facing technical portfolio focused on 
 
 **Source repositories:** [Network Lab](https://github.com/yumorepos/network-lab) · [Fleet Tracker (Delta reliability study)](https://github.com/yumorepos/fleet-tracker) · [Avgeek Intelligence Lab (selectively reusable, some demo modules)](https://github.com/yumorepos/avgeek-intelligence-lab).
 
-The three case studies are the primary portfolio. Other projects on the site are labeled separately and should not be interpreted as operational airline products. Each study documents its question, methods, verification, decision implications, and limitations.
+These are independent studies, not production airline tools. Earlier engineering projects are listed separately.
 
 ## Website structure
 
@@ -23,6 +23,7 @@ The three case studies are the primary portfolio. Other projects on the site are
 | `index.html` | Homepage and three-study portfolio overview |
 | `network-lab.html` | Network planning and validation case study |
 | `airline-operations.html` | Historical Delta operational reliability study |
+| `delta-reliability-dashboard.html` | Interactive dashboard using frozen verified aggregates |
 | `disruption-recovery.html` | Synthetic operations research and optimization study |
 | `case-study.html` | Archived, separately labeled engineering work |
 | `style.css`, `main.js` | Shared presentation and interactions |
