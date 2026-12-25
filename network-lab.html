@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Network Lab is Yumo Xu's Python and DuckDB airline route-screening research project. Its evaluation includes corrected data errors, an honest historical comparison, and documented limitations.">
+<meta name="description" content="Network Lab is Yumo Xu's Python and DuckDB airline route-screening research project. The study documents data corrections, historical replay results and model limitations.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Network Lab — Airline Route Screening | Yumo Xu">
 <meta property="og:description" content="Building and auditing airline route screening with public data, Python, DuckDB, and historical testing.">
@@ -27,7 +27,7 @@
     <header class="case-hero">
       <div class="section-label">Network planning</div>
       <h1>Network Lab<span class="case-dot">.</span></h1>
-      <p class="case-lede">Can public flight data tell us which routes to consider? I built Network Lab to test whether a detailed route model ranked candidates better than passenger demand alone.</p>
+      <p class="case-lede">Network Lab tests whether a route-screening model built from public aviation data can rank candidate markets more effectively than passenger demand alone.</p>
       <div class="case-tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">SQL</span><span class="tag">Airline operations</span><span class="tag">Validation</span></div>
       <div class="case-actions">
         <a class="btn btn-primary" href="https://github.com/yumorepos/network-lab" target="_blank" rel="noopener noreferrer">View project repository ↗</a>
@@ -38,20 +38,20 @@
 
     <div class="case-snapshot" aria-label="Project at a glance">
       <div><span class="case-mini-label">Current screen</span><strong>200 markets · 3 airline studies</strong></div>
-      <div><span class="case-mini-label">Historical replay</span><strong>463 candidate decisions</strong></div>
+      <div><span class="case-mini-label">Historical replay</span><strong>463 candidate decision rows</strong></div>
       <div><span class="case-mini-label">Main finding</span><strong>No detectable ranking lift at tested resolution</strong></div>
     </div>
 
     <article class="case-article">
       <section>
-        <h2>Why I built it</h2>
-        <p>My background is in aviation management and travel operations, but I wanted to understand how an airline decides which markets deserve a closer look, using only public data.</p>
+        <h2>Research question</h2>
+        <p>Airline route planning requires reliable estimates of demand, competition and operating costs. The study examines how far public data can support an initial market screen without proprietary airline information.</p>
       </section>
 
       <section>
-        <h2>What I built</h2>
-        <p>Using Python and DuckDB, I combined U.S. and Canadian data on demand, service, costs and fuel. I kept <strong>observed versus modeled</strong> demand separate, mapped competition and estimated route economics using documented assumptions.</p>
-        <p>For a <strong>fixed aircraft size</strong> and a set of schedule options, the tool labels each market <strong>LAUNCH, MONITOR, or PASS</strong>. It's a screening tool, not a fleet, frequency or network optimizer.</p>
+        <h2>Method</h2>
+        <p>The Python and DuckDB pipeline combines U.S. and Canadian data on demand, service, costs and fuel. It distinguishes <strong>observed versus modeled</strong> demand, maps competition and estimates route economics using documented assumptions.</p>
+        <p>For a <strong>fixed aircraft size</strong> and a set of schedule options, the tool labels each market <strong>LAUNCH, MONITOR, or PASS</strong>. The model screens routes; it does not optimize fleet assignment, frequency or the network.</p>
         <div class="case-process" aria-label="Research workflow">
           <div><strong>Ingest &amp; reconcile</strong><small>Public aviation and economic sources</small></div>
           <div><strong>Estimate &amp; screen</strong><small>Demand, competition, route economics</small></div>
@@ -80,30 +80,30 @@
 
       <section>
         <h2>Testing against passenger demand</h2>
-        <p>I wanted a fair comparison, so I replayed WestJet's candidate rankings in January 2022, January 2023 and January 2024 against a demand-only baseline.</p>
+        <p>A historical replay compares WestJet's candidate rankings in January 2022, January 2023 and January 2024 with a demand-only baseline.</p>
         <div class="case-evidence-grid" aria-label="Historical replay evidence">
           <div><strong>463</strong><span>candidate decision rows</span></div>
           <div><strong>10</strong><span>distinct launch events</span></div>
           <div><strong>≈5</strong><span>net events across at least two vintages: optimistic detectability floor</span></div>
         </div>
-        <p>The 15 positive rows represent just ten distinct events. The largest difference I observed was one event—not enough to establish either superiority or equivalence.</p>
+        <p>The 15 positive rows represent ten distinct launch events. The largest observed difference was one event, insufficient to establish superiority or equivalence.</p>
       </section>
 
       <section>
-        <h2>What the audit caught</h2>
+        <h2>Data validation</h2>
         <p>An independent audit identified three errors: two-way demand versus one-way capacity, operating certificate rather than customer-facing brand for connecting competitors, and an incumbent cross-check that was not independent.</p>
         <p>After correcting the brand join, median modeled share fell about 24 percentage points for Porter and 35 for Alaska. Porter's LAUNCH count fell from five to one.</p>
       </section>
 
       <section class="case-finding">
 
-        <h2>The simpler baseline held up</h2>
+        <h2>Key finding</h2>
         <p>The WestJet Calgary replay showed <strong>no detectable incremental ranking value over a demand-only baseline</strong> at the study's resolution. Smaller effects remain unresolved.</p>
       </section>
 
       <section>
-        <h2>What I learned</h2>
-        <p>The biggest lesson for me was to test the simple version first. I also learned how a mismatched unit or airline code can change a result, and why every number needs a traceable source.</p>
+        <h2>Implications</h2>
+        <p>A simple demand baseline provides a useful benchmark before introducing additional model complexity. The audit also shows why consistent units, airline identifiers and traceable source data matter.</p>
       </section>
 
       <section class="case-method">
@@ -115,7 +115,7 @@
           <p>In the three-hub source window, 32,517 of 29,276,082 passenger-segment legs (0.11%) reached direct U.S.-reported destinations without CBSA matches. None of the 20 codes is a final airport in a published screening row; indirect and already-served-market effects remain possible. No production inputs, verdicts or 463 replay decisions were changed.</p>
         </details>
         <p>The August 17, 2026 independent review reported <strong>206 passing tests and 29 reproducible artifacts</strong> with the full warehouse. These were not rerun for this website; the code-only public repository cannot reproduce every data-dependent metric without the warehouse.</p>
-        <p>Transborder demand estimates, fare and competition proxies, and the small replay sample limit what I can claim. This is an exploratory screening tool, not a commercially validated forecast.</p>
+        <p>Transborder demand estimates, fare and competition proxies, and the small replay sample limit the conclusions. This is an exploratory screening tool, not a commercially validated forecast.</p>
         <div class="case-source-links">
           <a href="https://github.com/yumorepos/network-lab/blob/main/docs/FINAL_SCOPE_CONTRACT.md" target="_blank" rel="noopener noreferrer">Final scope contract ↗</a>
           <a href="https://github.com/yumorepos/network-lab/blob/main/docs/FINAL_INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Independent release review ↗</a>

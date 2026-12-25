@@ -37,8 +37,8 @@ class SegmentedEvidence(unittest.TestCase):
         self.assertIn("−7.03 pp",PAGE)
 
     def test_no_synthetic_cause_or_hub_causality_claims(self):
-        for phrase in ("not an estimate of an ATL airport effect",
-                       "cannot tell us whether a process at ATL caused the gap",
+        for phrase in ("does not estimate an ATL airport effect",
+                       "the gap cannot be attributed to an ATL airport process",
                        "carrier-reported attribution","Neither the raw gap nor",
                        "not an independently linked causal explanation"):
             self.assertIn(phrase,PAGE)

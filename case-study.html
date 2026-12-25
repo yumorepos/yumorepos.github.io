@@ -25,8 +25,8 @@
     <div class="container case-container">
       <header class="case-hero">
         <div class="section-label">Engineering archive</div>
-        <h1>Trading system engineering</h1>
-        <p class="case-lede">I built a Python trading system and tested it against historical and live execution evidence. When I couldn't establish a reliable edge, I stopped the system.</p>
+        <h1>Autonomous Trading System</h1>
+        <p class="case-lede">A Python trading research and execution system evaluated funding-rate strategies, trading costs and risk controls. Live services ended after testing failed to establish a reliable trading edge.</p>
         <div class="case-tags">
           <span class="tag">Python</span><span class="tag">pytest</span><span class="tag">APIs</span><span class="tag">Risk controls</span><span class="tag">Research integrity</span>
         </div>
@@ -42,30 +42,30 @@
       </div>
       <article class="case-article">
         <section>
-          <h2>What I set out to test</h2>
-          <p>I wanted to know whether funding-rate strategies still worked after accounting for trading costs, execution risks, different markets and concentration.</p>
-          <p>I wrote exchange integrations, backtests and simulated trading tools, then added limited live execution, ledgers, alerts, automated tests and risk controls.</p>
+          <h2>Research question</h2>
+          <p>The research tested whether funding-rate strategies remained profitable after accounting for trading costs, execution risks, market differences and concentration.</p>
+          <p>The system included exchange integrations, backtesting and simulated trading, followed by limited live execution, ledgers, alerts, automated tests and risk controls.</p>
         </section>
         <section>
-          <h2>How I approached it</h2>
+          <h2>Method</h2>
           <div class="case-process">
             <div><strong>Implement the workflow</strong><small>Data ingestion, signal evaluation, simulation, and controlled execution components.</small></div>
             <div><strong>Audit the evidence</strong><small>Check concentration, leverage, cost assumptions, trade records, and failure cases.</small></div>
-            <div><strong>Respect the result</strong><small>Narrow unsupported claims, disarm trading, and preserve the research.</small></div>
+            <div><strong>Review launch criteria</strong><small>Limit claims to the evidence, disable trading and retain research records.</small></div>
           </div>
         </section>
         <section>
-          <h2>What the audits found</h2>
-          <p><strong>The backtest relied on one asset.</strong> Twenty of the first 23 trades came from it. The live leveraged exit rules also didn't match the unleveraged backtest.</p>
-          <p><strong>Live testing exposed problems.</strong> I found incomplete closes, a misrecorded loss and missing alerts, then corrected the code and monitoring.</p>
+          <h2>Audit findings</h2>
+          <p><strong>The backtest relied on one asset.</strong> Twenty of the first 23 trades came from it. The leveraged live exit rules also differed from the unleveraged backtest.</p>
+          <p><strong>Live testing exposed problems.</strong> Testing identified incomplete closes, a misrecorded loss and missing alerts; the code and monitoring were corrected.</p>
           <p><strong>The carry strategy was limited.</strong> Historical funding income looked positive, but rates were declining and liquidity limited capacity. Its Sharpe statistic did not survive multiple-testing adjustment. The later carry executor remained dry-run, without live orders.</p>
         </section>
         <section class="case-finding">
-          <h2>Why I stopped</h2>
-          <p>The engineering improved, but I <strong>did not establish a repeatable or scalable profitable trading strategy</strong>. I stopped automated trading on June 29, 2026, and kept the records.</p>
+          <h2>Outcome</h2>
+          <p>The engineering improvements <strong>did not establish a repeatable or scalable profitable trading strategy</strong>. Automated trading ended on June 29, 2026, and research records were retained.</p>
         </section>
         <section class="case-method">
-          <h2>Limitations</h2>
+          <h2>Validation and limitations</h2>
           <p>The source is private; the historical audits cannot be independently reproduced from this page. The platform is inactive. Historical estimates are not forecasts or investment recommendations.</p>
           <div class="case-source-links">
             <a href="index.html#projects">All projects →</a>

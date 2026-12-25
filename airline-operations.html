@@ -25,8 +25,8 @@
 <div class="container case-container">
   <header class="case-hero">
     <div class="section-label">Operational reliability</div>
-    <h1>Flight reliability analysis</h1>
-    <p class="case-lede">I wanted to understand what public flight records can tell us about late flights and aircraft turnarounds. I started by checking whether the underlying timestamps and flight connections were reliable.</p>
+    <h1>Delta flight reliability</h1>
+    <p class="case-lede">This study uses Delta's reported U.S. domestic flight records to measure arrival punctuality and examine candidate aircraft connections, starting with timestamp and data-quality validation.</p>
     <div class="case-tags">
       <span class="tag">Python</span><span class="tag">SQL / SQLite</span>
       <span class="tag">Data quality</span><span class="tag">Aviation</span>
@@ -40,20 +40,20 @@
   </header>
   <div class="case-snapshot" aria-label="Study summary">
     <div><span class="case-mini-label">Sample</span><strong>170,372 scheduled Delta-reporting records · Jan &amp; Jul 2025</strong></div>
-    <div><span class="case-mini-label">Data quality</span><strong>99.996% Jan / 100% Jul validated gate timestamps</strong></div>
+    <div><span class="case-mini-label">Data quality</span><strong>99.996% Jan / 100% Jul valid gate reconstructions among eligible flights</strong></div>
     <div><span class="case-mini-label">Finding</span><strong>Aircraft connections observable; causal propagation unproven</strong></div>
   </div>
 
   <article class="case-article">
     <section id="problem">
-      <h2>The question</h2>
-      <p>A missing flight or a wrong time zone can make a turnaround look very different from what actually happened.</p>
-      <p>I needed to establish which measures I could trust before linking records from the same aircraft.</p>
+      <h2>Research question</h2>
+      <p>Missing flights or incorrect time-zone conversions can distort observed aircraft ground times.</p>
+      <p>The study establishes reliable denominators and validates gate timestamps before linking records from the same aircraft.</p>
     </section>
 
     <section id="data">
-      <h2>Which flights I analyzed</h2>
-      <p>I used the U.S. Bureau of Transportation Statistics (BTS) Reporting Carrier On-Time Performance files for <strong>January and July 2025</strong>, filtered to reporting-airline code DL. The data covers reported U.S. domestic operations, not Delta's complete global network or every Delta-marketed partner flight.</p>
+      <h2>Data and method</h2>
+      <p>The analysis uses the U.S. Bureau of Transportation Statistics (BTS) Reporting Carrier On-Time Performance files for <strong>January and July 2025</strong>, filtered to reporting-airline code DL. The data covers reported U.S. domestic operations, not Delta's complete global network or every Delta-marketed partner flight.</p>
       <p>The <a class="case-inline-link" href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_DELTA_PILOT_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">data-quality report ↗</a> documents source hashes, fields, exclusions and metric denominators. These are two separate monthly samples, not a seasonal study.</p>
       <div class="case-process" aria-label="Analysis method">
         <div><strong>Establish the denominators</strong><small>Separate scheduled flights, cancellations, diversions and eligible arrival flags.</small></div>
@@ -82,7 +82,7 @@
 
     <section id="origin-comparison">
       <h2>Atlanta vs. other origins</h2>
-      <p>I separated flights leaving Atlanta (ATL) from flights leaving other airports. Their counts reconcile with the monthly KPIs. This is not an estimate of an ATL airport effect.</p>
+      <p>The analysis separates departures from Atlanta (ATL) and all other reported origins. Group counts reconcile with the monthly KPIs. The comparison does not estimate an ATL airport effect.</p>
       <div class="case-table-scroll" role="region" aria-label="Arrival on-time by departure origin" tabindex="0">
         <table class="case-results-table">
           <caption>On-time arrivals / completed nondiverted flight records · two separate months</caption>
@@ -94,7 +94,7 @@
           </tbody>
         </table>
       </div>
-      <p>Flights leaving ATL were less punctual in both samples. Their routes, departure periods, aircraft and operating conditions differ, so the comparison cannot tell us whether a process at ATL caused the gap.</p>
+      <p>Flights leaving ATL were less punctual in both samples. Their routes, departure periods, aircraft and operating conditions differ, so the gap cannot be attributed to an ATL airport process.</p>
       <figure class="ops-figure" aria-labelledby="reported-late-aircraft-title">
         <figcaption id="reported-late-aircraft-title">Among late-arriving flights with complete cause records: share with positive carrier-reported <strong>LateAircraftDelay</strong> minutes (0–100% scale)</figcaption>
         <div class="ops-bar-row"><span>Jan · ATL origin</span><div class="ops-bar-track"><div class="ops-bar-fill" style="width:30.67%"></div></div><strong>30.67%</strong></div>
@@ -103,13 +103,13 @@
         <div class="ops-bar-row"><span>Jul · other origins</span><div class="ops-bar-track"><div class="ops-bar-fill ops-bar-muted" style="width:49.84%"></div></div><strong>49.84%</strong></div>
       </figure>
       <p class="case-table-note">Positive LateAircraftDelay reports: Jan 1,172 / 3,821 ATL and 4,454 / 10,481 other; Jul 2,419 / 6,499 ATL and 8,184 / 16,419 other. All 37,220 late arrivals had complete cause records, with reported minutes matching arrival delay. These are carrier-reported attribution on flights at least 15 minutes late, not an independently linked causal explanation. Flights can have multiple reported causes.</p>
-      <p>I looked next at <a class="case-inline-link" href="#departure-banks">departure periods and common destinations ↓</a>. Neither the raw gap nor the reported cause mix is enough to justify a change.</p>
+      <p>The next comparison considers <a class="case-inline-link" href="#departure-banks">departure periods and common destinations ↓</a>. Neither the raw gap nor the reported cause mix is enough to justify a change.</p>
       <p><a class="case-inline-link" href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_DELTA_SEGMENT_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">Read the verified source-data and independent SQL results ↗</a></p>
     </section>
 
     <section id="departure-banks">
       <h2>Punctuality by departure period</h2>
-      <p>I grouped flights into six-hour scheduled origin-local departure periods, not airline-defined hub banks. An independent SQLite query reproduced the counts and shared-destination comparisons.</p>
+      <p>Flights are grouped into six-hour scheduled origin-local departure periods, not airline-defined hub banks. An independent SQLite query reproduced the counts and shared-destination comparisons.</p>
       <figure class="ops-figure" aria-labelledby="bank-gap-heading">
         <figcaption id="bank-gap-heading">Observed arrival-punctuality shortfall for ATL-origin flights versus other origins, in percentage points. All six comparable gaps were negative. Bars show the <strong>absolute size</strong> of the shortfall on a 0–10 percentage-point scale; labels retain the minus sign.</figcaption>
         <div class="ops-bar-row"><span>Jan · 06–11</span><div class="ops-bar-track" aria-hidden="true"><div class="ops-bar-fill" style="width:67%"></div></div><strong>−6.70 pp</strong></div>
@@ -134,8 +134,8 @@
         </table>
       </div>
       <p class="case-table-note">There were no ATL-origin scheduled flights in the 00–05 local-clock bin in either month. Denominators include completed, non-diverted flights with valid ArrDel15 flags. These bins are not verified airline wave schedules.</p>
-      <p>I matched destinations and periods with at least 25 valid arrivals in each origin group. January retained 60.77% of ATL and 66.17% of other-origin flights (150 shared groups); July retained 63.01% and 65.39% (174 groups). The standardized gaps were <strong>−5.28 pp and −2.52 pp</strong>. Matching holds destination, not actual route, constant and excludes many flights. It is not a causal adjustment.</p>
-      <p>I would investigate the July afternoon and evening gaps alongside route mix, congestion and weather before proposing a change. <a class="case-inline-link" href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_DEPARTURE_BANK_DESTINATION_MIX_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">Departure-period results ↗</a></p>
+      <p>Matching uses destinations and periods with at least 25 valid arrivals in each origin group. January retained 60.77% of ATL and 66.17% of other-origin flights (150 shared groups); July retained 63.01% and 65.39% (174 groups). The standardized gaps were <strong>−5.28 pp and −2.52 pp</strong>. Matching holds destination, not actual route, constant and excludes many flights. It is not a causal adjustment.</p>
+      <p>The July afternoon and evening gaps warrant further study of route mix, congestion and weather before operational changes are considered. <a class="case-inline-link" href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_DEPARTURE_BANK_DESTINATION_MIX_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">Departure-period results ↗</a></p>
     </section>
 
 
@@ -153,12 +153,12 @@
         </table>
       </div>
       <p class="case-table-note">Some resamples produced positive July matched, standardized gaps. That does not reverse the negative unadjusted, full-population gap. The matching excludes substantial portions of flights. These percentiles describe stability and are <strong>not statistical confidence intervals</strong>.</p>
-      <p>Independent SQLite checks reproduced <strong>1,200</strong> comparisons across January and July with zero disagreements. With only 31 observed operating days per month and a chosen three-day block length, this cannot establish a causal ATL airport effect. I would use it to plan further research, not make an operational change. <a class="case-inline-link" href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_DAY_RESAMPLING_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">Resampling results ↗</a></p>
+      <p>Independent SQLite checks reproduced <strong>1,200</strong> comparisons across January and July with zero disagreements. With only 31 observed operating days per month and a chosen three-day block length, this cannot establish a causal ATL airport effect. These results support further research rather than operational changes. <a class="case-inline-link" href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_DAY_RESAMPLING_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">Resampling results ↗</a></p>
     </section>
 
     <section id="connections">
       <h2>Following the same aircraft</h2>
-      <p>Before linking flights, I checked gate times against local time zones, elapsed times and reported delays. I also found that PBI appeared in the 2025 records but was missing from the current airport mapping. I documented the historical-code exception and reran the checks.</p>
+      <p>Gate times were checked against local time zones, elapsed times and reported delays before flights were linked. PBI appeared in the 2025 records but was missing from the current airport mapping. A documented historical-code exception restored those records before validation was rerun.</p>
       <div class="case-evidence-grid">
         <div><strong>53,047</strong><span>January candidate same-tail, same-airport connections</span></div>
         <div><strong>71,881</strong><span>July candidate connections</span></div>
@@ -169,7 +169,7 @@
 
     <section id="association">
       <h2>Late arrivals and the next departure</h2>
-      <p>For each candidate connection, I compared how often the next departure left at least 15 minutes late after an on-time or a late arrival.</p>
+      <p>For each candidate connection, the analysis compares the proportion of next departures delayed by at least 15 minutes after a late or on-time inbound arrival.</p>
       <figure class="ops-figure" aria-labelledby="ops-chart-heading">
         <figcaption id="ops-chart-heading">Next departure delayed ≥15 minutes · conditional share among observed candidate connections</figcaption>
         <div class="ops-bar-row"><span>Jan · inbound late</span><div class="ops-bar-track"><div class="ops-bar-fill" style="width:66.63%"></div></div><strong>66.63%</strong></div>
@@ -181,15 +181,15 @@
     </section>
 
     <section class="case-finding" id="decision">
-      <h2>What I'd investigate next</h2>
-      <p>I'd use the two samples to report historical punctuality and screen possible connections. They don't measure full fleet use, maintenance, complete rotations, causal delay propagation or preventable savings.</p>
-      <p>Before recommending operational changes, I would extend the reporting window, check coverage and control for more of the operating conditions.</p>
+      <h2>Implications and next steps</h2>
+      <p>The two samples support historical punctuality reporting and candidate connection screening. They do not measure full fleet use, maintenance, complete rotations, causal delay propagation or preventable savings.</p>
+      <p>A longer reporting window, additional coverage checks and better control for operating conditions are needed before recommending operational changes.</p>
     </section>
 
     <section class="case-method" id="validation">
-      <h2>How I checked my work</h2>
+      <h2>Validation and limitations</h2>
       <p>As a cross-check, a second implementation reconstructed arrival UTC using actual elapsed time. SQLite window functions reproduced the aircraft connections and late-departure counts; both months matched exactly. The final run passed <strong>27 offline tests</strong>.</p>
-      <p>Three January flight records failed the scheduled-arrival clock check and two July observed same-tail pairs overlapped. I kept these exceptions visible. The results are candidates, not verified complete aircraft rotations.</p>
+      <p>Three January flight records failed the scheduled-arrival clock check and two July observed same-tail pairs overlapped. Both exceptions are recorded in the validation report. The results are candidates, not verified complete aircraft rotations.</p>
       <div class="case-source-links">
         <a href="https://github.com/yumorepos/fleet-tracker/blob/main/docs/BTS_TAIL_SEQUENCE_2025_RESULTS.md" target="_blank" rel="noopener noreferrer">Full result and limitation register ↗</a>
         <a href="https://github.com/yumorepos/fleet-tracker/actions/runs/43092083056" target="_blank" rel="noopener noreferrer">Independent source-data validation ↗</a>
