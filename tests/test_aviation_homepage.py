@@ -20,7 +20,7 @@ class AviationHomepage(unittest.TestCase):
     def test_hero_explains_actual_aviation_analytics_focus_without_javascript(self):
         hero=HOME.split('<!-- Hero -->',1)[1].split('<!-- Projects -->',1)[0]
         self.assertRegex(hero, r"Aviation operations.*&amp; analytics")
-        self.assertIn("I work in corporate travel",hero)
+        self.assertIn("Corporate travel operations experience",hero)
         self.assertIn("independent aviation analytics projects",hero)
         self.assertIn("Python, SQL",hero)
         self.assertNotIn("hero-particles",hero)
@@ -30,7 +30,7 @@ class AviationHomepage(unittest.TestCase):
         a=HOME.split('<!-- Projects -->',1)[1].split('<!-- Skills -->',1)[0]
         for term in ("200","463","no detectable incremental ranking improvement",
                      "80.68%","75.16%","two distinct samples",
-                     "12 better","18 tied","30 fictional scenarios","no real airline savings"):
+                     "12 better","18 tied","30 synthetic scenarios","no real airline savings"):
             self.assertIn(term.lower(),a.lower())
         for label in ("Network planning","Operational reliability","Operations research"):
             self.assertIn(label,a)

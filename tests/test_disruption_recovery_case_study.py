@@ -34,7 +34,7 @@ class DisruptionRecoveryCaseStudy(unittest.TestCase):
 
     def test_exact_verified_benchmark_values(self):
         for v in ("413.62","503.67","1,269.00","2,109.03","90.05",
-                  "12 cases","18","30 fictional","11 focused tests",
+                  "12 cases","18","30 synthetic","11 focused tests",
                   "byte-for-byte identical output"):
             self.assertIn(v,self.html)
 

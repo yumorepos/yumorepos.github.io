@@ -26,7 +26,7 @@
   <header class="case-hero">
     <div class="section-label">Operations research</div>
     <h1>Airline disruption recovery</h1>
-    <p class="case-lede">When an aircraft becomes unavailable, how do you decide which flights to keep, delay or cancel? I built a small experiment to compare two ways of making those decisions.</p>
+    <p class="case-lede">A synthetic aircraft recovery experiment tests whether mixed-integer optimization can reduce modeled delay and cancellation penalties compared with feasible decision rules.</p>
     <div class="case-tags"><span class="tag">Mixed-integer programming</span><span class="tag">SciPy HiGHS</span><span class="tag">Python</span><span class="tag">Optimization</span><span class="tag">Validation</span></div>
     <div class="case-actions">
       <a class="btn btn-primary" href="https://github.com/yumorepos/network-lab/tree/main/experiments/disruption_recovery" target="_blank" rel="noopener noreferrer">View experimental code ↗</a>
@@ -34,31 +34,31 @@
     </div>
   </header>
   <div class="case-snapshot" aria-label="Project overview">
-    <div><span class="case-mini-label">Scenario type</span><strong>Entirely synthetic · 5 flights / 2 aircraft positions</strong></div>
+    <div><span class="case-mini-label">Scenario type</span><strong>Synthetic · 5 flights / 2 aircraft positions</strong></div>
     <div><span class="case-mini-label">Reproducibility</span><strong>30 seeded cases · identical repeat JSON</strong></div>
     <div><span class="case-mini-label">Comparison</span><strong>MILP better in 12, tied in 18 vs cost-aware greedy</strong></div>
   </div>
 
   <article class="case-article">
     <section id="question">
-      <h2>The problem</h2>
-      <p>The decision depends on where the aircraft is, when it can fly, ground time and flight duration. In my model, each fictional flight either operates once or is canceled.</p>
-      <p>I kept the experiment small so I could check the results against an exact solution. It's an educational simulator, not a dispatch system.</p>
+      <h2>Research question</h2>
+      <p>Aircraft recovery decisions depend on location, availability, turnaround time and flight duration. Each synthetic flight either operates once or is canceled.</p>
+      <p>The small scenario size allows exact finite solutions to be checked independently. The experiment is an educational simulator, not a dispatch system.</p>
     </section>
 
     <section id="method">
-      <h2>How the experiment works</h2>
+      <h2>Method</h2>
       <p>The solver lists feasible paths for each aircraft and uses binary mixed-integer set partitioning (MILP) to choose a combination of flights and cancellations. It minimizes illustrative cancellation and passenger-delay penalties. The solution is optimal only within the enumerated flights and discrete delay options.</p>
       <div class="case-process" aria-label="Research method steps">
         <div><strong>Constrain aircraft paths</strong><small>Airport continuity, availability, turnaround, delay choices and no flight reuse.</small></div>
-        <div><strong>Challenge the solver</strong><small>Independent small permutation oracle checks an overtaking counterexample.</small></div>
+        <div><strong>Validate the solver</strong><small>Independent small permutation oracle checks an overtaking counterexample.</small></div>
         <div><strong>Compare feasible policies</strong><small>Cost-aware greedy, fly-first greedy, and all-cancel on the same seeded cases.</small></div>
       </div>
     </section>
 
     <section id="benchmarks">
       <h2>Comparing the decision rules</h2>
-      <p>I generated 30 fictional scenarios with five flights and two aircraft each, using fixed seeds and checksums. Each method has the same options and penalty units. The cost-aware greedy method can cancel a flight when its immediate delay penalty exceeds the cancellation penalty.</p>
+      <p>The benchmark contains 30 synthetic scenarios with five flights and two aircraft each, generated using fixed seeds and verified checksums. Each method has the same options and penalty units. The cost-aware greedy method can cancel a flight when its immediate delay penalty exceeds the cancellation penalty.</p>
       <div class="case-table-scroll" role="region" aria-label="Mean illustrative recovery objective comparison" tabindex="0">
         <table class="case-results-table">
           <caption>Average modeled objective · arbitrary illustrative units · lower is better</caption>
@@ -82,11 +82,11 @@
     </section>
 
     <section id="sensitivity">
-      <h2>What happens when assumptions change?</h2>
-      <p>I changed one synthetic assumption at a time and reran all 30 scenarios against cost-aware greedy. This checks how the model responds to different penalties and ground times; it does not test real-world airline operations.</p>
+      <h2>Sensitivity analysis</h2>
+      <p>The sensitivity analysis changes one synthetic assumption at a time and reruns all 30 scenarios against cost-aware greedy. It measures how the modeled results respond to penalties and turnaround requirements, not real-world airline performance.</p>
       <div class="case-table-scroll" role="region" aria-label="Synthetic MILP parameter sensitivity against cost-aware greedy" tabindex="0">
         <table class="case-results-table">
-          <caption>Thirty identical fictional scenario patterns per configuration · MILP better / tied; no losses</caption>
+          <caption>Thirty identical synthetic scenario patterns per configuration · MILP better / tied; no losses</caption>
           <thead><tr><th scope="col">Assumption</th><th scope="col">MILP better</th><th scope="col">Tied</th><th scope="col">Mean MILP cancellations</th></tr></thead>
           <tbody>
             <tr><th scope="row">Original penalties and turn screen</th><td>12</td><td>18</td><td>1.97</td></tr>
@@ -97,18 +97,18 @@
           </tbody>
         </table>
       </div>
-      <p>The MILP won in <strong>11–13 of 30</strong> cases and tied the rest. No losses are expected when the exact solver includes the heuristic solution in its feasible set. Changing penalty values also changes the units and objective, so differences are not comparable business savings.</p>
-      <p class="case-table-note">The sensitivity output was independently rerun byte-for-byte. This is <strong>not evidence of airline-scale robustness, forecast accuracy or financial benefit</strong>. <a class="case-inline-link" href="https://github.com/yumorepos/network-lab/blob/main/experiments/disruption_recovery/SENSITIVITY_RESULTS.md" target="_blank" rel="noopener noreferrer">Sensitivity results ↗</a></p>
+      <p>The MILP won in <strong>11–13 of 30</strong> cases and tied the rest. No losses are expected when the exact solver includes the heuristic solution in its feasible set. Changing penalty weights changes the objective function, so differences across configurations are not comparable business savings.</p>
+      <p class="case-table-note">The sensitivity results reproduced byte-for-byte in a repeat run. This is <strong>not evidence of airline-scale robustness, forecast accuracy or financial benefit</strong>. <a class="case-inline-link" href="https://github.com/yumorepos/network-lab/blob/main/experiments/disruption_recovery/SENSITIVITY_RESULTS.md" target="_blank" rel="noopener noreferrer">Sensitivity results ↗</a></p>
     </section>
 
     <section id="finding" class="case-finding">
-      <h2>What I learned</h2>
-      <p>The most useful part was seeing how much the result changed when I compared the solver to a stronger baseline. A better result doesn't necessarily mean the model is ready for airline operations.</p>
-      <p>For a larger study, I'd start with real operating constraints and a strong baseline.</p>
+      <h2>Implications</h2>
+      <p>The stronger cost-aware baseline provides a more informative comparison than the original fly-first rule. Better modeled outcomes do not establish readiness for airline operations.</p>
+      <p>Further work would require actual operating constraints, representative schedules and a strong feasible baseline.</p>
     </section>
 
     <section class="case-method" id="limits">
-      <h2>Model limitations</h2>
+      <h2>Validation and limitations</h2>
       <p>The experiment does not include real airline schedules, crew legality, maintenance, slots, actual passenger connections, fleet compatibility, curfews, multi-day recovery or a full network. It is exact only within enumerated paths and discrete delays; enumeration limits scalability. These tiny, structured examples cannot demonstrate practical recovery savings.</p>
       <p>The benchmark passed <strong>11 focused tests</strong> and a second run produced <strong>byte-for-byte identical output</strong>. An older synthetic benchmark used a different generator and is not directly comparable. Network Lab's route-screening results are unchanged.</p>
       <div class="case-source-links">

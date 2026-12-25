@@ -21,8 +21,8 @@ class SensitivityExhibit(unittest.TestCase):
     def test_relevant_model_and_causality_limits_remain_visible(self):
         section=HTML.split('id="sensitivity"',1)[1].split('id="finding"',1)[0].lower()
         for claim in ("not evidence of airline-scale robustness",
-                      "not test real-world airline operations",
-                      "changing penalty values also changes the units",
+                      "not real-world airline performance",
+                      "changing penalty weights changes the objective function",
                       "no losses are expected"):
             self.assertIn(claim,section)
         self.assertIn("network-lab/blob/main/experiments/disruption_recovery/sensitivity_results.md",section)

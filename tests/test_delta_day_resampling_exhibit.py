@@ -69,7 +69,7 @@ class DeltaDayResamplingExhibit(unittest.TestCase):
             "excludes substantial portions",
             "cannot establish a causal atl airport effect",
             "31 observed operating days per month",
-            "not make an operational change",
+            "support further research rather than operational changes",
         ):
             with self.subTest(text=text):
                 self.assertIn(text, lower)
